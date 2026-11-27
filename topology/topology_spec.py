@@ -168,3 +168,40 @@ def path_bottleneck_mbps(switch_path: list[str]) -> float:
         lo, hi = sorted((a, b), key=lambda s: int(s[1:]))
         caps.append(budgets[f"{lo}-{hi}"])
     return min(caps) if caps else float("inf")
+
+
+def _apply_topology_override() -> None:
+    """Opt-in topology override for scaling experiments when TEAM16_TOPOLOGY_FILE is set."""
+    import json
+    import os
+    from pathlib import Path
+
+    topo_file = os.environ.get("TEAM16_TOPOLOGY_FILE")
+    if not topo_file:
+        return
+    data = json.loads(Path(topo_file).read_text(encoding="utf-8"))
+    global SWITCHES, LINKS, HOSTS
+    SWITCHES = tuple(str(sw) for sw in data["switches"])
+    LINKS = tuple(
+        Link(
+            a=str(link["a"]),
+            b=str(link["b"]),
+            bw_mbps=float(link["bw_mbps"]),
+            delay_ms=float(link["delay_ms"]),
+            inferred=bool(link.get("inferred", False)),
+        )
+        for link in data["links"]
+    )
+    HOSTS = tuple(
+        Host(
+            name=str(host["name"]),
+            ip=str(host["ip"]),
+            switch=str(host["switch"]),
+            role=str(host.get("role", "")),
+        )
+        for host in data["hosts"]
+    )
+
+
+_apply_topology_override()
+
