@@ -94,7 +94,11 @@ for _ in $(seq 1 50); do
 done
 [ "${api_ready}" = "1" ] || { echo "FAIL: API did not start for ${TAG}"; cat "${LOG_DIR}/api-${TAG}.log"; exit 1; }
 
-# Submit H/2 seed-1 intents via REST API and record admission latencies
+# Submit H/2 seed-1 intents via REST API and record admission latencies.
+# E17_BURST_AFTER_RYU=1 submits them as a burst while Ryu is already running
+# (the condition that exposed the controller preemption race); default 0 keeps
+# the original Phase B order (submit before Ryu starts).
+submit_intents() {
 python3.9 - "${N}" "${H}" "${TMP_DIR}" <<'PY'
 import json
 import sys
@@ -128,6 +132,11 @@ for doc in docs:
 
 (tmp_dir / "api_latencies.json").write_text(json.dumps(latencies))
 PY
+}
+E17_BURST_AFTER_RYU="${E17_BURST_AFTER_RYU:-0}"
+if [ "${E17_BURST_AFTER_RYU}" != "1" ]; then
+    submit_intents
+fi
 
 # Start Mininet first and wait until net.start() finishes configuring all TCLink
 # tc/netem qdiscs before Ryu connects and begins installing HTB QoS queues.
@@ -206,6 +215,10 @@ for sw_idx in $(seq 1 "${N}"); do
     [ "${ok}" = "1" ] || { echo "FAIL: switch ${sw} not ready"; exit 1; }
 done
 sleep 0.5
+
+if [ "${E17_BURST_AFTER_RYU}" = "1" ]; then
+    submit_intents
+fi
 
 # Wait for Ryu enforcement loop to activate all admitted intents
 ready_active=0
@@ -473,6 +486,7 @@ python3.9 - "${N}" "${H}" "${TAG}" "${DURATION}" "${TMP_DIR}" <<'PY'
 import csv
 import json
 import math
+import os
 import re
 import statistics
 import sys
@@ -574,7 +588,7 @@ rows = [
     ("fault_recovery_time_ms_max", f_t_max, "ms"),
 ]
 
-out_dir = Path("/app/experiments/results/e17_scaling/raw_live")
+out_dir = Path("/app/experiments/results/e17_scaling") / os.environ.get("E17_OUT_SUBDIR", "raw_live")
 out_dir.mkdir(parents=True, exist_ok=True)
 out_path = out_dir / f"e17b_N{n}_H{h}_{tag}.csv"
 with out_path.open("w", newline="", encoding="utf-8") as fh:

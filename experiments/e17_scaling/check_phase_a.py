@@ -35,7 +35,7 @@ def main() -> int:
         failures.append(f"raw_files: missing or empty: {missing_or_empty[:5]}")
         print(f"FAIL [raw_files]: {len(missing_or_empty)} missing or empty")
     else:
-        print(f"PASS [raw_files]: 240 raw CSV files exist and are non-empty")
+        print("PASS [raw_files]: 240 raw CSV files exist and are non-empty")
 
     # Load all raw runs and validate invariants
     reconcile_bad: List[str] = []

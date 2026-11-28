@@ -40,7 +40,7 @@ For each `(N, H)` cell:
 - **`mbps_per_switch`**: `admitted_mbps / N`.
 - **`flow_rules_per_switch_mean`** (Phase A): mean across `s1..sN` of `2` OpenFlow rules (forward + reverse) per active intent traversing each switch. Phase B additionally measures actual OVS entries via `ovs-ofctl -O OpenFlow13 dump-flows` (total entries including 1 table-miss entry per switch, plus intent-only entries).
 - **`mean_admission_ms`** / **`p95_admission_ms`** (Phase A): `time.perf_counter()` around production `src.admission.feasibility.assess(conn, rec, graph)`. Phase B reports HTTP `POST /intent` latency (`mean_api_admission_ms`, `p95_api_admission_ms`).
-- **`fault_recovery_pct`**: after failing the inter-switch link with highest reserved `Mbit/s`, percentage of affected active intents that obtain a valid alternate path (`assess()` on fault graph in Phase A; OVS `OFPPortStatus` -> `ControlLoop.on_violation` -> `PATH_INSTALLED` within `15 s` in Phase B).
+- **Fault recovery (Phase A)**: after failing the inter-switch link with the highest reserved Mbit/s, the share of affected active intents that get a new path. **Primary metric, `fault_recovery_loop_pct`** (`phase_a_fault.py`, added 28 Nov 2026): replays the production control-loop planning (`ControlLoop.on_violation`: residual graph without the intent's own reservation, current path removed, tenant isolation, `compute_path`, **no preemption**), each recovered path reserving capacity before the next intent plans. **Secondary, `fault_recovery_with_preemption_pct`**: the original Phase A method (`assess()`, which may preempt lower-priority intents); this is *not* what the live system does, and it overstated recovery at saturation (see Section 7, finding 5). Phase B measures live recovery through `OFPPortStatus` -> `ControlLoop.on_violation`.
 - **Phase B data-plane & CPU metrics**: 20 s concurrent `udp_load.py` (`2 Mbit/s` per active flow) measured at sink host namespaces (`mean_flow_wire_mbps`, `mean_flow_loss_pct`, using `1246` bytes/datagram on-wire) and Ryu CPU % sampled every `1 s` via `/proc/<RYU_PID>/stat`.
 
 ---
@@ -49,32 +49,34 @@ For each `(N, H)` cell:
 
 All values below are `[measured]` means across `n = 10` seeds; `[lo, hi]` shows two-sided 95% Student's t confidence intervals (`df = 9`, `t_0.975,9 = 2.262`). Cells with zero variance across seeds report exact deterministic values without redundant `[x, x]` repetition.
 
-| `N` | `H` | Admitted `[95% CI]` | Rejection / Preempted (%) | Utilisation (%) | Mbit/s per Switch | Fault Recovery (%) `[95% CI]` | Rules / Switch (mean) | Mean Admission (ms) `[95% CI]` |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 8 | 4.00 | 0.00 | n/a | 8.00 | n/a | 8.00 | 0.370 [0.336, 0.405] |
-| 1 | 16 | 8.00 | 0.00 | n/a | 16.00 | n/a | 16.00 | 0.485 [0.456, 0.513] |
-| 1 | 32 | 16.00 | 0.00 | n/a | 32.00 | n/a | 32.00 | 0.814 [0.676, 0.952] |
-| 1 | 64 | 32.00 | 0.00 | n/a | 64.00 | n/a | 64.00 | 1.577 [1.384, 1.771] |
-| 2 | 8 | 4.00 | 0.00 | 40.00 | 4.00 | 0.00 | 8.00 | 0.464 [0.398, 0.529] |
-| 2 | 16 | 8.00 | 0.00 | 80.00 | 8.00 | 0.00 | 16.00 | 0.627 [0.564, 0.690] |
-| 2 | 32 | 10.00 | 37.50 | 100.00 | 10.00 | 0.00 | 20.00 | 0.946 [0.902, 0.991] |
-| 2 | 64 | 10.00 | 68.75 | 100.00 | 10.00 | 0.00 | 20.00 | 1.086 [0.996, 1.176] |
-| 3 | 8 | 4.00 | 0.00 | 40.00 | 2.67 | 0.00 | 8.00 | 0.428 [0.386, 0.469] |
-| 3 | 16 | 8.00 | 0.00 | 80.00 | 5.33 | 0.00 | 16.00 | 0.575 [0.549, 0.602] |
-| 3 | 32 | 10.00 | 37.50 | 100.00 | 6.67 | 0.00 | 20.00 | 0.880 [0.822, 0.939] |
-| 3 | 64 | 10.00 | 68.75 | 100.00 | 6.67 | 0.00 | 20.00 | 1.166 [1.120, 1.212] |
-| 4 | 8 | 4.00 | 0.00 | 20.00 | 2.00 | 100.00 | 6.00 | 0.653 [0.524, 0.783] |
-| 4 | 16 | 8.00 | 0.00 | 40.00 | 4.00 | 100.00 | 12.00 | 0.671 [0.608, 0.733] |
-| 4 | 32 | 16.00 | 0.00 | 80.00 | 8.00 | 27.50 [23.73, 31.27] | 24.00 | 1.073 [0.761, 1.385] |
-| 4 | 64 | 20.00 | 37.50 | 100.00 | 10.00 | 40.00 [33.26, 46.74] | 30.00 | 1.564 [1.481, 1.647] |
-| 5 | 8 | 4.00 | 0.00 | 13.33 | 1.60 | 100.00 | 4.80 | 0.573 [0.547, 0.599] |
-| 5 | 16 | 8.00 | 0.00 | 26.67 | 3.20 | 100.00 | 9.60 | 0.830 [0.768, 0.891] |
-| 5 | 32 | 16.00 | 0.00 | 53.33 | 6.40 | 100.00 | 19.20 | 0.981 [0.925, 1.037] |
-| 5 | 64 | 30.00 | 6.25 | 100.00 | 12.00 | 23.00 [15.42, 30.58] | 36.00 | 1.639 [1.604, 1.673] |
-| 7 | 8 | 4.00 | 0.00 | 12.50 | 1.14 | 100.00 | 4.00 | 0.699 [0.651, 0.748] |
-| 7 | 16 | 8.00 | 0.00 | 26.25 | 2.29 | 100.00 | 8.29 | 0.874 [0.837, 0.912] |
-| 7 | 32 | 16.00 | 0.00 | 52.50 | 4.57 | 100.00 | 16.57 | 1.142 [1.068, 1.216] |
-| 7 | 64 | 30.00 | 6.25 | 100.00 | 8.57 | 24.00 [16.31, 31.69] | 31.43 | 2.153 [2.005, 2.301] |
+| `N` | `H` | Admitted `[95% CI]` | Rejection / Preempted (%) | Utilisation (%) | Mbit/s per Switch | Fault Recovery, control loop (%) `[95% CI]` | Fault Recovery if preemption allowed (%) | Rules / Switch (mean) | Mean Admission (ms) `[95% CI]` |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 8 | 4.00 † | 0.00 | n/a | 8.00 † | n/a | n/a | 8.00 | 0.370 [0.336, 0.405] |
+| 1 | 16 | 8.00 † | 0.00 | n/a | 16.00 † | n/a | n/a | 16.00 | 0.485 [0.456, 0.513] |
+| 1 | 32 | 16.00 † | 0.00 | n/a | 32.00 † | n/a | n/a | 32.00 | 0.814 [0.676, 0.952] |
+| 1 | 64 | 32.00 † | 0.00 | n/a | 64.00 † | n/a | n/a | 64.00 | 1.577 [1.384, 1.771] |
+| 2 | 8 | 4.00 | 0.00 | 40.00 | 4.00 | 0.00 | 0.00 | 8.00 | 0.464 [0.398, 0.529] |
+| 2 | 16 | 8.00 | 0.00 | 80.00 | 8.00 | 0.00 | 0.00 | 16.00 | 0.627 [0.564, 0.690] |
+| 2 | 32 | 10.00 | 37.50 | 100.00 | 10.00 | 0.00 | 0.00 | 20.00 | 0.946 [0.902, 0.991] |
+| 2 | 64 | 10.00 | 68.75 | 100.00 | 10.00 | 0.00 | 0.00 | 20.00 | 1.086 [0.996, 1.176] |
+| 3 | 8 | 4.00 | 0.00 | 40.00 | 2.67 | 0.00 | 0.00 | 8.00 | 0.428 [0.386, 0.469] |
+| 3 | 16 | 8.00 | 0.00 | 80.00 | 5.33 | 0.00 | 0.00 | 16.00 | 0.575 [0.549, 0.602] |
+| 3 | 32 | 10.00 | 37.50 | 100.00 | 6.67 | 0.00 | 0.00 | 20.00 | 0.880 [0.822, 0.939] |
+| 3 | 64 | 10.00 | 68.75 | 100.00 | 6.67 | 0.00 | 0.00 | 20.00 | 1.166 [1.120, 1.212] |
+| 4 | 8 | 4.00 | 0.00 | 20.00 | 2.00 | 100.00 | 100.00 | 6.00 | 0.653 [0.524, 0.783] |
+| 4 | 16 | 8.00 | 0.00 | 40.00 | 4.00 | 100.00 | 100.00 | 12.00 | 0.671 [0.608, 0.733] |
+| 4 | 32 | 16.00 | 0.00 | 80.00 | 8.00 | 25.00 | 27.50 [23.73, 31.27] | 24.00 | 1.073 [0.761, 1.385] |
+| 4 | 64 | 20.00 | 37.50 | 100.00 | 10.00 | 0.00 | 40.00 [33.26, 46.74] | 30.00 | 1.564 [1.481, 1.647] |
+| 5 | 8 | 4.00 | 0.00 | 13.33 | 1.60 | 100.00 | 100.00 | 4.80 | 0.573 [0.547, 0.599] |
+| 5 | 16 | 8.00 | 0.00 | 26.67 | 3.20 | 100.00 | 100.00 | 9.60 | 0.830 [0.768, 0.891] |
+| 5 | 32 | 16.00 | 0.00 | 53.33 | 6.40 | 100.00 | 100.00 | 19.20 | 0.981 [0.925, 1.037] |
+| 5 | 64 | 30.00 | 6.25 | 100.00 | 12.00 | 0.00 | 23.00 [15.42, 30.58] | 36.00 | 1.639 [1.604, 1.673] |
+| 7 | 8 | 4.00 | 0.00 | 12.50 | 1.14 | 100.00 | 100.00 | 4.00 | 0.699 [0.651, 0.748] |
+| 7 | 16 | 8.00 | 0.00 | 26.25 | 2.29 | 100.00 | 100.00 | 8.29 | 0.874 [0.837, 0.912] |
+| 7 | 32 | 16.00 | 0.00 | 52.50 | 4.57 | 100.00 | 100.00 | 16.57 | 1.142 [1.068, 1.216] |
+| 7 | 64 | 30.00 | 6.25 | 100.00 | 8.57 | 0.00 | 24.00 [16.31, 31.69] | 31.43 | 2.153 [2.005, 2.301] |
+
+† `N = 1` has no inter-switch link, so admission is unconstrained and every offered intent is admitted; its admitted count and Mbit/s per switch are not capacity results and are excluded from the comparisons in Section 7.
 
 Figures (PNG + PDF) are saved in `experiments/figures_e17/`: `e17_admitted_vs_H`, `e17_rejection_vs_H`, `e17_utilisation_vs_N`, `e17_mbps_per_switch_vs_N`, `e17_fault_recovery_vs_N`, `e17_flow_rules_vs_H`.
 
@@ -100,16 +102,16 @@ All values below are `[measured]` across `n = 5` live runs per cell (`95%` Stude
 ## 7. Key Findings
 
 1. **Where capacity rejections begin**: Under `20 Mbit/s` `[configured]` inter-switch links and `2 Mbit/s` `[configured]` intents, single-path fabrics (`N = 2` and `N = 3`, min-cut `20 Mbit/s`) saturate at `10` `[measured]` active intents and begin rejecting/preempting at `H = 32` (`37.50%` `[measured]` not admitted), climbing to `68.75%` `[measured]` at `H = 64`. Doubling the min-cut via the 2-path `N = 4` ring pushes zero-rejection capacity to `H = 32` (`16/16` admitted `[measured]`), with rejections starting only at `H = 64` (`37.50%` `[measured]`, `20/32` active). Expanding to 3 disjoint paths (`N = 5` and `N = 7`, `60 Mbit/s` cut) cuts `H = 64` rejection to just `6.25%` (`30/32` active `[measured]`).
-2. **Most switch-efficient topology (`Mbit/s/switch`)**: Excluding the degenerate single-switch case `N = 1` (which uses zero inter-switch links and delivers `64.00 Mbit/s/switch` `[measured]` locally at `H = 64`), **`N = 5` achieves the highest bandwidth per switch at `12.00 Mbit/s/switch`** (`60.0 Mbit/s` across `5` switches `[measured]`), outperforming the 7-switch project topology (`N = 7`, `8.57 Mbit/s/switch` `[measured]`) by `+40.0%` while preserving identical admitted capacity (`30/32` intents) and eliminating `2` redundant transit switches (`s3`, `s6` equivalents). Conversely, `N = 3` is strictly dominated by `N = 2` (same `10`-intent cap, lower `6.67` vs `10.00 Mbit/s/switch`).
-3. **Minimum fault-tolerant switch count**: **`N = 4` (ring) is the smallest switch count capable of surviving a single inter-switch link failure**, achieving `100.00%` `[measured]` recovery at `H = 8` (`2/2` flows) and `H = 16` (`4/4` flows) in both Phase A and Phase B (live `mean = 222.7 ms` `[187.1, 258.3 ms]` `[measured]`, faster than `N = 7`'s `422.1 ms` `[189.2, 655.1 ms]`). At `N = 2` and `N = 3`, single-link fault recovery is `0.00%` `[measured]` because any core link failure partitions `s1` from `sN`. Even with multi-path `N >= 4`, once surviving paths approach saturation (`H >= 32` on `N = 4`, `H = 64` on `N = 5, 7`), recovery drops sharply (`23.0%–40.0%` in Phase A `[measured]`).
+2. **Most switch-efficient topology (`Mbit/s/switch`)**: Excluding the degenerate single-switch case `N = 1` (which uses zero inter-switch links and delivers `64.00 Mbit/s/switch` `[measured]` locally at `H = 64`), **`N = 5` achieves the highest bandwidth per switch at `12.00 Mbit/s/switch`** (`60.0 Mbit/s` across `5` switches `[measured]`), outperforming the 7-switch project topology (`N = 7`, `8.57 Mbit/s/switch` `[measured]`) by `+40.0%` while preserving identical admitted capacity (`30/32` intents) and eliminating `2` redundant transit switches (`s3`, `s6` equivalents). Conversely, `N = 3` is strictly dominated by `N = 2` (same `10`-intent cap, lower `6.67` vs `10.00 Mbit/s/switch`). *Scope:* this holds for the E17 family, where every link is `20 Mbit/s`, so `N = 5` and `N = 7` have the same `60 Mbit/s` min-cut; it is not a statement about the project's original 7-switch topology (`100/50/40 Mbit/s` routes).
+3. **Minimum fault-tolerant switch count**: **`N = 4` (ring) is the smallest switch count capable of surviving a single inter-switch link failure**, achieving `100.00%` `[measured]` recovery at `H = 8` (`2/2` flows) and `H = 16` (`4/4` flows) in both Phase A and Phase B (live `mean = 222.7 ms` `[187.1, 258.3 ms]` `[measured]`, faster than `N = 7`'s `422.1 ms` `[189.2, 655.1 ms]`). At `N = 2` and `N = 3`, single-link fault recovery is `0.00%` `[measured]` because any core link failure partitions `s1` from `sN`. Even with multi-path `N >= 4`, once surviving paths approach saturation, control-loop recovery collapses: `25.00%` at `N = 4, H = 32` and `0.00%` at `H = 64` for `N = 4, 5, 7` `[measured, phase_a_fault.py]`, matching the live `0.00%` in Phase B. Allowing preemption during recovery would raise this to `23.0%–40.0%` at `H = 64`, but the production control loop does not preempt.
 4. **Control-plane scaling (flow rules, admission time, Ryu CPU)**:
    - OpenFlow rules concentrate at ingress/egress (`s1`, `sN`), peaking at `60` intent rules (`61` total with table-miss `[measured]`) on `s1`/`s4`/`s7` at `N = 5, 7, H = 64`.
    - Phase A per-intent admission latency grows smoothly from `0.370 ms` (`N=1, H=8`) to `2.153 ms` (`N=7, H=64`, `[2.005, 2.301 ms]` `[measured]`); live HTTP `POST /intent` times stay around `5.73–13.87 ms` `[measured]`.
    - Single-controller Ryu CPU during active `20 s` forwarding stays low across all live runs, rising monotonically with `N` and `H` from `0.50%` (`N=3, H=16`) to `1.77%` (`N=7, H=64`, peak `1 s` sample `3.99%` `[measured]`).
 5. **Phase A vs. Phase B behavioral findings**:
    - Across all 30 verified live runs, data-plane enforcement delivers full guaranteed rates (`1.9995–1.9996 Mbit/s` per flow, `0.000%` loss `[measured]`) without exceeding the `20 Mbit/s` link cap.
-   - At `H = 64` saturation (`N = 4` and `N = 7`), Phase B observed **`0.00%` `[measured]` live fault recovery** whereas Phase A measured `40.00%` and `24.00%`. Reason: in production `src/telemetry/loop.py`, `ControlLoop.on_violation()` calls `compute_path()` directly without preemption, so when surviving backup paths are already `100%` reserved, even priority-1 affected flows cannot displace priority-3 flows during link-down recovery.
-   - During initial Phase B runs (`FAILURES.md`), burst-submitting `32` intents while Ryu was already polling every `0.5 s` revealed a concurrency race in `src/enforcement/controller.py` (installing slow HTB queues caused stale in-memory `state = ACTIVE` writes to overwrite `PREEMPTED` victims); settling API submissions before launching Ryu resolved this without editing `src/`.
+   - At `H = 64` saturation (`N = 4` and `N = 7`), Phase B observed **`0.00%` `[measured]` live fault recovery**. The control-loop Phase A metric gives the same `0.00%`; the earlier Phase A figure (`40.00%` / `24.00%`) came from re-running admission, which may preempt, while `ControlLoop.on_violation()` reroutes without preemption. Phase A and Phase B now agree in every live cell (`N = 4, 7`; `H = 16` 100%, `H = 64` 0%).
+   - **Controller defect found and fixed.** During the first Phase B runs (`FAILURES.md`), burst-submitting `32` intents while Ryu was already polling every `0.5 s` let `src/enforcement/controller.py` overwrite a just-preempted intent with its stale in-memory `ACTIVE` record after a slow HTB queue install, resurrecting the victim: up to `26 Mbit/s` of guarantees on a `20 Mbit/s` link (`raw_live/excluded/*_race.csv`, 4 runs). The 30 Phase B runs avoided it by submitting before Ryu started. On 28 Nov 2026 the controller was fixed (compare-and-set: promote to `ACTIVE` only if the database still says `pending/admitted/active`, otherwise roll back the just-installed rules); `tests/test_controller_preemption_race.py` reproduces the defect on the old code and passes on the fix. Live confirmation: re-run the burst order with `E17_BURST_AFTER_RYU=1` (`raw_live_burst/`, `check_burst.py`).
 
 ---
 
@@ -118,13 +120,15 @@ All values below are `[measured]` across `n = 5` live runs per cell (`95%` Stude
 - **Emulated environment**: All Phase B measurements ran on Mininet + Open vSwitch (`linux-htb` + `netem`) inside one Linux container rather than hardware TCAM/P4 switches.
 - **Single Ryu controller**: No controller clustering or multi-domain control plane was evaluated; CPU headroom remains high only up to `N = 7`, `H = 64`.
 - **Uniform synthetic topology & workload**: All inter-switch links were fixed at `20 Mbit/s` `[configured]` and `2 ms` `[configured]`, and all flows were uniform `2 Mbit/s` `[configured]` UDP streams between `s1` and `sN` (`50 ms` delay bound `[configured]`, relaxed update consistency `[configured]`).
-- **Pre-settled API submission in `e17_live.sh`**: To work around the unmodified `controller.py` stale-state preemption race under `32`-intent bursts, `e17_live.sh` submits the intent batch to `api.py` before launching Ryu.
+- **Submission order in Phase B**: the 30 reported live runs submit the intent batch before Ryu starts (the workaround used before the controller fix). The burst-while-running order is re-run separately after the fix (`E17_BURST_AFTER_RYU=1`, `raw_live_burst/`).
 
 ---
 
 ## 9. Complete File Inventory
 
 ### Code (`experiments/e17_scaling/`)
+- `experiments/e17_scaling/phase_a_fault.py` (control-loop fault metric, 28 Nov 2026)
+- `experiments/e17_scaling/check_burst.py` (live burst re-run checks)
 - `experiments/e17_scaling/__init__.py`
 - `experiments/e17_scaling/topologies.py`
 - `experiments/e17_scaling/workload.py`
@@ -145,6 +149,8 @@ All values below are `[measured]` across `n = 5` live runs per cell (`95%` Stude
 - `experiments/results/e17_scaling/raw_live/e17b_N{3,4,7}_H{16,64}_r{1..5}.csv` (`30` clean live CSVs)
 - `experiments/results/e17_scaling/raw_live/excluded/e17b_N{3,4}_H64_r{1,3,5}_race.csv` (`4` race-affected runs preserved in `excluded/`)
 - `experiments/results/e17_scaling/summary_phase_b.csv` (`138` summary rows)
+- `experiments/results/e17_scaling/raw_fault/e17a_fault_N{N}_H{H}_s{1..10}.csv` (`240` files) and `summary_phase_a_fault.csv`
+- `src/enforcement/controller.py` (compare-and-set fix) and `tests/test_controller_preemption_race.py`
 - `experiments/results/e17_scaling/E17_REPORT.md`
 - `experiments/results/e17_scaling/FAILURES.md`
 - `experiments/figures_e17/e17_{admitted_vs_H,rejection_vs_H,utilisation_vs_N,mbps_per_switch_vs_N,fault_recovery_vs_N,flow_rules_vs_H}.{png,pdf}` (`12` figure files)

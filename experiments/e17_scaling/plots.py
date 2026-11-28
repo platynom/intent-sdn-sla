@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import csv
-from collections import defaultdict
 from pathlib import Path
 from typing import Dict, Tuple
 
@@ -15,6 +14,7 @@ from experiments.e17_scaling import topologies
 
 ROOT = Path(__file__).resolve().parents[2]
 SUMMARY_PATH = ROOT / "experiments" / "results" / "e17_scaling" / "summary_phase_a.csv"
+FAULT_SUMMARY_PATH = ROOT / "experiments" / "results" / "e17_scaling" / "summary_phase_a_fault.csv"
 FIG_DIR = ROOT / "experiments" / "figures_e17"
 
 COLORS = {
@@ -33,9 +33,9 @@ H_COLORS = {
 }
 
 
-def _load_summary() -> Dict[Tuple[int, int, str], dict]:
+def _load_summary(path: Path = SUMMARY_PATH) -> Dict[Tuple[int, int, str], dict]:
     data: Dict[Tuple[int, int, str], dict] = {}
-    with SUMMARY_PATH.open(newline="", encoding="utf-8") as fh:
+    with path.open(newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             n = int(row["N"])
             h = int(row["H"])
@@ -122,19 +122,26 @@ def generate_all() -> None:
     ax.legend()
     _save(fig, "e17_mbps_per_switch_vs_N")
 
-    # 5) Fault recovery % vs N (one line per H, N >= 2)
+    # 5) Fault recovery % vs N (one line per H, N >= 2).  Solid: the production
+    # control loop (reroute without preemption, phase_a_fault.py).  Dashed: the
+    # earlier admission-based method, which may preempt (phase_a.py).
+    fault = _load_summary(FAULT_SUMMARY_PATH)
     fig, ax = plt.subplots(figsize=(7.2, 4.5))
     for h in hs:
-        ys = [data[(n, h, "fault_recovery_pct")]["mean"] for n in ns_links]
-        es = [data[(n, h, "fault_recovery_pct")]["err"] for n in ns_links]
-        ax.errorbar(ns_links, ys, yerr=es, marker="D", capsize=3, color=H_COLORS[h], label=f"H={h}")
+        ys = [fault[(n, h, "fault_recovery_loop_pct")]["mean"] for n in ns_links]
+        es = [fault[(n, h, "fault_recovery_loop_pct")]["err"] for n in ns_links]
+        ax.errorbar(ns_links, ys, yerr=es, marker="D", capsize=3, color=H_COLORS[h],
+                    label=f"H={h} control loop")
+        ys = [fault[(n, h, "fault_recovery_with_preemption_pct")]["mean"] for n in ns_links]
+        ax.plot(ns_links, ys, linestyle="--", marker="x", alpha=0.55, color=H_COLORS[h],
+                label=f"H={h} if preemption allowed")
     ax.set_xticks(ns_links)
     ax.set_ylim(-5, 108)
     ax.set_xlabel("Switches N")
     ax.set_ylabel("Fault recovery of affected flows (%)")
     ax.set_title("E17 Phase A: Single-link fault recovery vs Switch count (95% CI)")
     ax.grid(True, alpha=0.3)
-    ax.legend()
+    ax.legend(fontsize=7, ncol=2)
     _save(fig, "e17_fault_recovery_vs_N")
 
     # 6) Flow rules per switch vs H (one line per N)

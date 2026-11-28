@@ -11,7 +11,7 @@ import pytest
 
 nx = pytest.importorskip("networkx")
 
-import topology.topology_spec as topology_spec
+import topology.topology_spec as topology_spec  # noqa: E402 - after importorskip
 
 
 def test_topology_override_unset_uses_default_seven_switch_graph() -> None:
