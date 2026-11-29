@@ -1,0 +1,8 @@
+metric,value,unit
+admitted_intents,32,count
+fault_affected_intents,n/a,count
+fault_recovered_loop_intents,n/a,count
+fault_recovery_loop_pct,n/a,pct
+fault_recovered_with_preemption_intents,n/a,count
+fault_recovery_with_preemption_pct,n/a,pct
+fault_preemptions,n/a,count

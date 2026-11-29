@@ -198,9 +198,33 @@ class Team16Controller(BaseApp):
                     dbm.save_event(conn, fail_ev)
                     continue
 
+                # Compare-and-set (E17 finding): installing queues and rules takes
+                # time, and the intent API may preempt or withdraw this intent in
+                # the meantime.  Saving the in-memory record here used to overwrite
+                # that newer state with ACTIVE, resurrecting the victim and
+                # over-committing the link.  Only promote an intent that is still
+                # live in the database; otherwise undo what was just installed.
+                now = time.time()
+                promoted = conn.execute(
+                    "UPDATE intents SET state = ?, updated_at = ? "
+                    "WHERE id = ? AND state IN ('pending', 'admitted', 'active')",
+                    (IntentState.ACTIVE.value, now, intent_id),
+                ).rowcount
+                conn.commit()
+                if not promoted:
+                    current = dbm.load_intent(conn, intent_id)
+                    current_state = current.state.value if current is not None else "missing"
+                    self.remove_intent(intent_id)
+                    self._installed_plans.pop(intent_id, None)
+                    self._installed_plan_records.pop(intent_id, None)
+                    self.logger.warning(
+                        "Intent %s became %s during installation; rules rolled back",
+                        intent_id,
+                        current_state,
+                    )
+                    continue
                 intent.state = IntentState.ACTIVE
-                intent.updated_at = time.time()
-                dbm.save_intent(conn, intent)
+                intent.updated_at = now
                 installed_plan = self._installed_plan_records.get(intent_id, plan)
                 self._installed_plans[intent_id] = (
                     installed_plan.version, installed_plan.computed_at
