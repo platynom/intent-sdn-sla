@@ -111,7 +111,7 @@ All values below are `[measured]` across `n = 5` live runs per cell (`95%` Stude
 5. **Phase A vs. Phase B behavioral findings**:
    - Across all 30 verified live runs, data-plane enforcement delivers full guaranteed rates (`1.9995–1.9996 Mbit/s` per flow, `0.000%` loss `[measured]`) without exceeding the `20 Mbit/s` link cap.
    - At `H = 64` saturation (`N = 4` and `N = 7`), Phase B observed **`0.00%` `[measured]` live fault recovery**. The control-loop Phase A metric gives the same `0.00%`; the earlier Phase A figure (`40.00%` / `24.00%`) came from re-running admission, which may preempt, while `ControlLoop.on_violation()` reroutes without preemption. Phase A and Phase B now agree in every live cell (`N = 4, 7`; `H = 16` 100%, `H = 64` 0%).
-   - **Controller defect found and fixed.** During the first Phase B runs (`FAILURES.md`), burst-submitting `32` intents while Ryu was already polling every `0.5 s` let `src/enforcement/controller.py` overwrite a just-preempted intent with its stale in-memory `ACTIVE` record after a slow HTB queue install, resurrecting the victim: up to `26 Mbit/s` of guarantees on a `20 Mbit/s` link (`raw_live/excluded/*_race.csv`, 4 runs). The 30 Phase B runs avoided it by submitting before Ryu started. On 28 Nov 2026 the controller was fixed (compare-and-set: promote to `ACTIVE` only if the database still says `pending/admitted/active`, otherwise roll back the just-installed rules); `tests/test_controller_preemption_race.py` reproduces the defect on the old code and passes on the fix. Live confirmation: re-run the burst order with `E17_BURST_AFTER_RYU=1` (`raw_live_burst/`, `check_burst.py`).
+   - **Controller defect found and fixed.** During the first Phase B runs (`FAILURES.md`), burst-submitting `32` intents while Ryu was already polling every `0.5 s` let `src/enforcement/controller.py` overwrite a just-preempted intent with its stale in-memory `ACTIVE` record after a slow HTB queue install, resurrecting the victim: up to `26 Mbit/s` of guarantees on a `20 Mbit/s` link (`raw_live/excluded/*_race.csv`, 4 runs). The 30 Phase B runs avoided it by submitting before Ryu started. On 28 Nov 2026 the controller was fixed (compare-and-set: promote to `ACTIVE` only if the database still says `pending/admitted/active`, otherwise roll back the just-installed rules); `tests/test_controller_preemption_race.py` reproduces the defect on the old code and passes on the fix. **Live confirmation (29 Nov 2026, 10 runs):** the same burst order (`E17_BURST_AFTER_RYU=1`, `N = 3` and `N = 4`, `H = 64`, 5 runs each) on the fixed controller admitted exactly the Phase A count in every run (`10/32` and `20/32` `[measured]`) while `5`–`6` intents per run were preempted during installation; no preempted intent was resurrected, maximum reserved load was `20.0/20 Mbit/s` on every link (vs `22`–`26 Mbit/s` in the 4 pre-fix runs), and every admitted flow received `1.9996 Mbit/s` with `0.000%` loss `[measured]` (`raw_live_burst/`, `summary_phase_b_burst.csv`, `check_burst.py`: ALL PASS).
 
 ---
 
@@ -120,7 +120,7 @@ All values below are `[measured]` across `n = 5` live runs per cell (`95%` Stude
 - **Emulated environment**: All Phase B measurements ran on Mininet + Open vSwitch (`linux-htb` + `netem`) inside one Linux container rather than hardware TCAM/P4 switches.
 - **Single Ryu controller**: No controller clustering or multi-domain control plane was evaluated; CPU headroom remains high only up to `N = 7`, `H = 64`.
 - **Uniform synthetic topology & workload**: All inter-switch links were fixed at `20 Mbit/s` `[configured]` and `2 ms` `[configured]`, and all flows were uniform `2 Mbit/s` `[configured]` UDP streams between `s1` and `sN` (`50 ms` delay bound `[configured]`, relaxed update consistency `[configured]`).
-- **Submission order in Phase B**: the 30 reported live runs submit the intent batch before Ryu starts (the workaround used before the controller fix). The burst-while-running order is re-run separately after the fix (`E17_BURST_AFTER_RYU=1`, `raw_live_burst/`).
+- **Submission order in Phase B**: the 30 reported live runs submit the intent batch before Ryu starts (the workaround used before the controller fix). The burst-while-running order was re-run after the fix (`E17_BURST_AFTER_RYU=1`, 10 runs, all pass; `raw_live_burst/`).
 
 ---
 
@@ -151,6 +151,7 @@ All values below are `[measured]` across `n = 5` live runs per cell (`95%` Stude
 - `experiments/results/e17_scaling/summary_phase_b.csv` (`138` summary rows)
 - `experiments/results/e17_scaling/raw_fault/e17a_fault_N{N}_H{H}_s{1..10}.csv` (`240` files) and `summary_phase_a_fault.csv`
 - `src/enforcement/controller.py` (compare-and-set fix) and `tests/test_controller_preemption_race.py`
+- `experiments/results/e17_scaling/raw_live_burst/e17b_N{3,4}_H64_burst_r{1..5}.csv` (`10` live burst re-runs on the fixed controller) and `summary_phase_b_burst.csv`
 - `experiments/results/e17_scaling/E17_REPORT.md`
 - `experiments/results/e17_scaling/FAILURES.md`
 - `experiments/figures_e17/e17_{admitted_vs_H,rejection_vs_H,utilisation_vs_N,mbps_per_switch_vs_N,fault_recovery_vs_N,flow_rules_vs_H}.{png,pdf}` (`12` figure files)
