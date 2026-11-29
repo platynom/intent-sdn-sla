@@ -85,3 +85,9 @@ def test_dashboard_html_is_self_contained_and_read_only():
     assert "read-only" in page
     assert "Computed route · not installed yet" in page
     assert "SIMULATED DEMO TELEMETRY" in page
+
+
+def test_dashboard_distinguishes_round_trip_delay_from_one_way_latency():
+    page = dashboard_app.dashboard()
+    assert "Delay (RTT)" in page
+    assert "one-way" in page
