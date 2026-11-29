@@ -100,3 +100,12 @@ def test_scaling_cache_reloads_changed_csv(tmp_path, monkeypatch):
     updated = scaling.scaling_data()
     assert updated is not initial
     assert updated["phase_a"]["4"]["32"]["mean_admission_ms"]["unit"] == "seconds"
+
+
+def test_dashboard_has_v1_v2_version_switch():
+    from src.dashboard import app as dashboard_app
+    page = dashboard_app.dashboard()
+    assert 'id="ver-v1"' in page and 'id="ver-v2"' in page
+    for tab in ("tab-monitor", "try-link", "tab-review"):
+        assert f'id="{tab}" data-ver="v1"' in page
+    assert 'id="tab-scaling" data-ver="v2"' in page
