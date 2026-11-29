@@ -1,0 +1,500 @@
+parameter,value,source,label,recorded rationale or cross-reference,related standard or metric,does standard prescribe this value
+V1 s1-s2 configured capacity,100.0,topology/topology_spec.py:69,EXPERIMENT-SETTING,"""tc budgets for six links""; topology/topology_spec.py:15",None,No
+V1 s1-s2 configured one-way delay (ms),2.0,topology/topology_spec.py:69,EXPERIMENT-SETTING,"""stress-test budgets""; docs/PARAMETER_PROVENANCE.md:21",OWD terminology [IPPM-1],No
+V1 s1-s2 inferred,False,topology/topology_spec.py:69; topology/topology_spec.py:51,EXPERIMENT-SETTING,"""two inferred edges""; topology/topology_spec.py:21",None,No
+V1 s2-s3 configured capacity,100.0,topology/topology_spec.py:70,EXPERIMENT-SETTING,"""tc budgets for six links""; topology/topology_spec.py:15",None,No
+V1 s2-s3 configured one-way delay (ms),2.0,topology/topology_spec.py:70,EXPERIMENT-SETTING,"""stress-test budgets""; docs/PARAMETER_PROVENANCE.md:21",OWD terminology [IPPM-1],No
+V1 s2-s3 inferred,False,topology/topology_spec.py:70; topology/topology_spec.py:51,EXPERIMENT-SETTING,"""two inferred edges""; topology/topology_spec.py:21",None,No
+V1 s3-s7 configured capacity,100.0,topology/topology_spec.py:71,EXPERIMENT-SETTING,"""inherit the budget of the link they continue"" (inferred links); topology/topology_spec.py:19-23",None,No
+V1 s3-s7 configured one-way delay (ms),2.0,topology/topology_spec.py:71,EXPERIMENT-SETTING,"""stress-test budgets""; docs/PARAMETER_PROVENANCE.md:21",OWD terminology [IPPM-1],No
+V1 s3-s7 inferred,True,topology/topology_spec.py:71,EXPERIMENT-SETTING,"""two inferred edges""; topology/topology_spec.py:21",None,No
+V1 s1-s4 configured capacity,50.0,topology/topology_spec.py:73,EXPERIMENT-SETTING,"""tc budgets for six links""; topology/topology_spec.py:15",None,No
+V1 s1-s4 configured one-way delay (ms),5.0,topology/topology_spec.py:73,EXPERIMENT-SETTING,"""stress-test budgets""; docs/PARAMETER_PROVENANCE.md:21",OWD terminology [IPPM-1],No
+V1 s1-s4 inferred,False,topology/topology_spec.py:73; topology/topology_spec.py:51,EXPERIMENT-SETTING,"""two inferred edges""; topology/topology_spec.py:21",None,No
+V1 s4-s5 configured capacity,50.0,topology/topology_spec.py:74,EXPERIMENT-SETTING,"""tc budgets for six links""; topology/topology_spec.py:15",None,No
+V1 s4-s5 configured one-way delay (ms),5.0,topology/topology_spec.py:74,EXPERIMENT-SETTING,"""stress-test budgets""; docs/PARAMETER_PROVENANCE.md:21",OWD terminology [IPPM-1],No
+V1 s4-s5 inferred,False,topology/topology_spec.py:74; topology/topology_spec.py:51,EXPERIMENT-SETTING,"""two inferred edges""; topology/topology_spec.py:21",None,No
+V1 s5-s7 configured capacity,50.0,topology/topology_spec.py:75,EXPERIMENT-SETTING,"""tc budgets for six links""; topology/topology_spec.py:15",None,No
+V1 s5-s7 configured one-way delay (ms),5.0,topology/topology_spec.py:75,EXPERIMENT-SETTING,"""stress-test budgets""; docs/PARAMETER_PROVENANCE.md:21",OWD terminology [IPPM-1],No
+V1 s5-s7 inferred,False,topology/topology_spec.py:75; topology/topology_spec.py:51,EXPERIMENT-SETTING,"""two inferred edges""; topology/topology_spec.py:21",None,No
+V1 s1-s6 configured capacity,40.0,topology/topology_spec.py:77,EXPERIMENT-SETTING,"""tc budgets for six links""; topology/topology_spec.py:15",None,No
+V1 s1-s6 configured one-way delay (ms),12.0,topology/topology_spec.py:77,EXPERIMENT-SETTING,"""stress-test budgets""; docs/PARAMETER_PROVENANCE.md:21",OWD terminology [IPPM-1],No
+V1 s1-s6 inferred,False,topology/topology_spec.py:77; topology/topology_spec.py:51,EXPERIMENT-SETTING,"""two inferred edges""; topology/topology_spec.py:21",None,No
+V1 s6-s7 configured capacity,40.0,topology/topology_spec.py:78,EXPERIMENT-SETTING,"""inherit the budget of the link they continue"" (inferred links); topology/topology_spec.py:19-23",None,No
+V1 s6-s7 configured one-way delay (ms),12.0,topology/topology_spec.py:78,EXPERIMENT-SETTING,"""stress-test budgets""; docs/PARAMETER_PROVENANCE.md:21",OWD terminology [IPPM-1],No
+V1 s6-s7 inferred,True,topology/topology_spec.py:78,EXPERIMENT-SETTING,"""two inferred edges""; topology/topology_spec.py:21",None,No
+V1 h1,10.0.0.1; s1; URLLC source,topology/topology_spec.py:93,EXPERIMENT-SETTING,"""matching Mininet's default allocation""; topology/topology_spec.py:90-91",None,No
+V1 h2,10.0.0.2; s7; URLLC destination,topology/topology_spec.py:94,EXPERIMENT-SETTING,"""matching Mininet's default allocation""; topology/topology_spec.py:90-91",None,No
+V1 h3,"10.0.0.3; s4; cross-traffic source, middle route",topology/topology_spec.py:95,EXPERIMENT-SETTING,"""matching Mininet's default allocation""; topology/topology_spec.py:90-91",None,No
+V1 h4,"10.0.0.4; s5; cross-traffic sink, middle route",topology/topology_spec.py:96,EXPERIMENT-SETTING,"""matching Mininet's default allocation""; topology/topology_spec.py:90-91",None,No
+V1 h5,10.0.0.5; s2; eMBB source,topology/topology_spec.py:97,EXPERIMENT-SETTING,"""matching Mininet's default allocation""; topology/topology_spec.py:90-91",None,No
+V1 h6,10.0.0.6; s6; eMBB destination,topology/topology_spec.py:98,EXPERIMENT-SETTING,"""matching Mininet's default allocation""; topology/topology_spec.py:90-91",None,No
+V1 h7,10.0.0.7; s3; IoT / mMTC source,topology/topology_spec.py:99,EXPERIMENT-SETTING,"""matching Mininet's default allocation""; topology/topology_spec.py:90-91",None,No
+V1 h8,10.0.0.8; s7; IoT / mMTC destination,topology/topology_spec.py:100,EXPERIMENT-SETTING,"""matching Mininet's default allocation""; topology/topology_spec.py:90-91",None,No
+V2 N=1 edges,none (local),experiments/e17_scaling/topologies.py:20-34; experiments/results/e17_scaling/E17_REPORT.md:15,EXPERIMENT-SETTING,Grid intentionally varies path diversity; see report topology table.,None,No
+V2 N=2 edges,s1-s2,experiments/e17_scaling/topologies.py:20-34; experiments/results/e17_scaling/E17_REPORT.md:16,EXPERIMENT-SETTING,Grid intentionally varies path diversity; see report topology table.,None,No
+V2 N=3 edges,s1-s2; s2-s3,experiments/e17_scaling/topologies.py:20-34; experiments/results/e17_scaling/E17_REPORT.md:17,EXPERIMENT-SETTING,Grid intentionally varies path diversity; see report topology table.,None,No
+V2 N=4 edges,s1-s2; s2-s4; s1-s3; s3-s4,experiments/e17_scaling/topologies.py:20-34; experiments/results/e17_scaling/E17_REPORT.md:18,EXPERIMENT-SETTING,Grid intentionally varies path diversity; see report topology table.,None,No
+V2 N=5 edges,s1-s2; s2-s5; s1-s3; s3-s5; s1-s4; s4-s5,experiments/e17_scaling/topologies.py:20-34; experiments/results/e17_scaling/E17_REPORT.md:19,EXPERIMENT-SETTING,Grid intentionally varies path diversity; see report topology table.,None,No
+V2 N=7 edges,s1-s2; s2-s3; s3-s7; s1-s4; s4-s5; s5-s7; s1-s6; s6-s7,experiments/e17_scaling/topologies.py:20-34; experiments/results/e17_scaling/E17_REPORT.md:20,EXPERIMENT-SETTING,Grid intentionally varies path diversity; see report topology table.,None,No
+V1 switches,7,topology/topology_spec.py:40,EXPERIMENT-SETTING,Project topology; disjoint alternatives at topology/topology_spec.py:103-109,None,No
+V1 hosts,8,topology/topology_spec.py:93-100,EXPERIMENT-SETTING,"""matching Mininet's default allocation""; topology/topology_spec.py:90-91",None,No
+V1 TCLink maximum queue_size (packets),1000,topology/team16_topo.py:53,EXPERIMENT-SETTING,UNKNOWN (rationale not located),Linux tc [NETEM],No
+V2 switch grid,"1,2,3,4,5,7",experiments/e17_scaling/topologies.py:13,EXPERIMENT-SETTING," ""shrinking switches""; experiments/e17_scaling/topologies.py:1",None,No
+V2 host grid,"8,16,32,64",experiments/e17_scaling/topologies.py:14,EXPERIMENT-SETTING,"""growing hosts""; experiments/e17_scaling/topologies.py:1",None,No
+V2 link configured capacity (Mbit/s),20,experiments/e17_scaling/topologies.py:16,EXPERIMENT-SETTING,Uniform links isolate topology and load; experimental design.,None,No
+V2 link configured one-way delay (ms),2,experiments/e17_scaling/topologies.py:17,EXPERIMENT-SETTING,Uniform links; experimental design.,OWD terminology [IPPM-1],No
+V2 offered/configured per UDP intent (Mbit/s),2,experiments/e17_scaling/workload.py:1,EXPERIMENT-SETTING,"""H/2 UDP intents""; experiments/e17_scaling/workload.py:1",None,No
+V2 configured one-way intent limit (ms),50,experiments/e17_scaling/workload.py:1,EXPERIMENT-SETTING,E17 workload fixed across cells.,OWD terminology [IPPM-1],No
+V2 seeds and sample counts,Phase A seeds 1..10 and n=10; Phase B seed 1 and n=5,experiments/results/e17_scaling/E17_REPORT.md:31,EXPERIMENT-SETTING,"""randomized permutation""; experiments/results/e17_scaling/E17_REPORT.md:31",None,No
+V2 burst group,"N=3,4 H=64 n=5 each",experiments/results/e17_scaling/E17_REPORT.md:114,EXPERIMENT-SETTING,"""same burst order""; experiments/results/e17_scaling/E17_REPORT.md:114",None,No
+E4 offered rate (packet/s),1000,experiments/scenarios/e4_packet_loss.sh:50,EXPERIMENT-SETTING,Compare per-packet effects of relaxed/strict updates.,None,No
+E12 offered rate sweep (packet/s),"250,1000,4000",experiments/redfill/step5_e12.sh:7,EXPERIMENT-SETTING,"""Rate & Path-Pair Sweep""; docs/RED_ITEMS_RESPONSE_2026-11.md:262",None,No
+Detector EWMA alpha,0.3,src/telemetry/runtime.py:59,EXPERIMENT-SETTING,"""engineering comparator""; docs/PARAMETER_PROVENANCE.md:23",None,No
+Detector hysteresis fraction,0.1,src/telemetry/runtime.py:60,EXPERIMENT-SETTING,"""engineering comparator""; docs/PARAMETER_PROVENANCE.md:23",None,No
+Detector consecutive samples,3,src/telemetry/runtime.py:61,EXPERIMENT-SETTING,"""engineering comparator""; docs/PARAMETER_PROVENANCE.md:23",None,No
+S1 dwell (s),10,intents/s1_urllc_baseline.yaml:20,EXPERIMENT-SETTING,"""engineering comparator""; docs/PARAMETER_PROVENANCE.md:23",None,No
+Telemetry default interval (s),1,src/telemetry/runtime.py:58,EXPERIMENT-SETTING,Control-loop tuning; see E10 sweep.,None,No
+Reported confidence level,95% two-sided Student t,experiments/results/e17_scaling/E17_REPORT.md:50,EXPERIMENT-SETTING,Estimate uncertainty over seeds where variance exists.,None,No
+b2_conflicting INT-922 id,"""INT-922""",experiments/scenarios/fixtures/b2_conflicting.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:79,None,No
+b2_conflicting INT-922 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/b2_conflicting.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:79,None,No
+b2_conflicting INT-922 priority,1,experiments/scenarios/fixtures/b2_conflicting.yaml:7,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:79,None,No
+b2_conflicting INT-922 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/b2_conflicting.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:79,None,No
+b2_conflicting INT-922 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/b2_conflicting.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:79,None,No
+b2_conflicting INT-922 match.proto,"""udp""",experiments/scenarios/fixtures/b2_conflicting.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:79,None,No
+b2_conflicting INT-922 match.dport,5002,experiments/scenarios/fixtures/b2_conflicting.yaml:12,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:79,None,No
+b2_conflicting INT-922 guarantee.min_bandwidth_mbps,60,experiments/scenarios/fixtures/b2_conflicting.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:79,None,No
+b2_conflicting INT-922 consistency,"""relaxed""",experiments/scenarios/fixtures/b2_conflicting.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:79,None,No
+b2_conflicting INT-922 on_violation,"""reroute""",experiments/scenarios/fixtures/b2_conflicting.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:79,None,No
+b2_conflicting INT-922 dwell_seconds,0,experiments/scenarios/fixtures/b2_conflicting.yaml:17,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:79,None,No
+b2_matched_detector INT-001 id,"""INT-001""",experiments/scenarios/fixtures/b2_matched_detector.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s1_single_intent.sh:105,None,No
+b2_matched_detector INT-001 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/b2_matched_detector.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s1_single_intent.sh:105,None,No
+b2_matched_detector INT-001 priority,1,experiments/scenarios/fixtures/b2_matched_detector.yaml:7,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s1_single_intent.sh:105,None,No
+b2_matched_detector INT-001 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/b2_matched_detector.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s1_single_intent.sh:105,None,No
+b2_matched_detector INT-001 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/b2_matched_detector.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s1_single_intent.sh:105,None,No
+b2_matched_detector INT-001 match.proto,"""udp""",experiments/scenarios/fixtures/b2_matched_detector.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s1_single_intent.sh:105,None,No
+b2_matched_detector INT-001 match.dport,5001,experiments/scenarios/fixtures/b2_matched_detector.yaml:12,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s1_single_intent.sh:105,None,No
+b2_matched_detector INT-001 guarantee.max_latency_ms,35,experiments/scenarios/fixtures/b2_matched_detector.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s1_single_intent.sh:105,OWD vocabulary [IPPM-1],No
+b2_matched_detector INT-001 consistency,"""relaxed""",experiments/scenarios/fixtures/b2_matched_detector.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s1_single_intent.sh:105,None,No
+b2_matched_detector INT-001 on_violation,"""reroute""",experiments/scenarios/fixtures/b2_matched_detector.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s1_single_intent.sh:105,None,No
+b2_matched_detector INT-001 dwell_seconds,10,experiments/scenarios/fixtures/b2_matched_detector.yaml:17,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s1_single_intent.sh:105,None,No
+b2_preemptible INT-921 id,"""INT-921""",experiments/scenarios/fixtures/b2_preemptible.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:77,None,No
+b2_preemptible INT-921 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/b2_preemptible.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:77,None,No
+b2_preemptible INT-921 priority,5,experiments/scenarios/fixtures/b2_preemptible.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:77,None,No
+b2_preemptible INT-921 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/b2_preemptible.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:77,None,No
+b2_preemptible INT-921 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/b2_preemptible.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:77,None,No
+b2_preemptible INT-921 match.proto,"""udp""",experiments/scenarios/fixtures/b2_preemptible.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:77,None,No
+b2_preemptible INT-921 match.dport,5001,experiments/scenarios/fixtures/b2_preemptible.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:77,None,No
+b2_preemptible INT-921 guarantee.min_bandwidth_mbps,80,experiments/scenarios/fixtures/b2_preemptible.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:77,None,No
+b2_preemptible INT-921 consistency,"""relaxed""",experiments/scenarios/fixtures/b2_preemptible.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:77,None,No
+b2_preemptible INT-921 on_violation,"""reroute""",experiments/scenarios/fixtures/b2_preemptible.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:77,None,No
+b2_preemptible INT-921 dwell_seconds,0,experiments/scenarios/fixtures/b2_preemptible.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/b2_no_conflict.sh:77,None,No
+b2_single_intent INT-001 id,"""INT-001""",experiments/scenarios/fixtures/b2_single_intent.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e4_packet_loss.sh:83; experiments/scenarios/s1_single_intent.sh:101,None,No
+b2_single_intent INT-001 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/b2_single_intent.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e4_packet_loss.sh:83; experiments/scenarios/s1_single_intent.sh:101,None,No
+b2_single_intent INT-001 priority,1,experiments/scenarios/fixtures/b2_single_intent.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e4_packet_loss.sh:83; experiments/scenarios/s1_single_intent.sh:101,None,No
+b2_single_intent INT-001 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/b2_single_intent.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e4_packet_loss.sh:83; experiments/scenarios/s1_single_intent.sh:101,None,No
+b2_single_intent INT-001 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/b2_single_intent.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e4_packet_loss.sh:83; experiments/scenarios/s1_single_intent.sh:101,None,No
+b2_single_intent INT-001 match.proto,"""udp""",experiments/scenarios/fixtures/b2_single_intent.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e4_packet_loss.sh:83; experiments/scenarios/s1_single_intent.sh:101,None,No
+b2_single_intent INT-001 match.dport,5001,experiments/scenarios/fixtures/b2_single_intent.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e4_packet_loss.sh:83; experiments/scenarios/s1_single_intent.sh:101,None,No
+b2_single_intent INT-001 guarantee.max_latency_ms,35,experiments/scenarios/fixtures/b2_single_intent.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e4_packet_loss.sh:83; experiments/scenarios/s1_single_intent.sh:101,OWD vocabulary [IPPM-1],No
+b2_single_intent INT-001 consistency,"""relaxed""",experiments/scenarios/fixtures/b2_single_intent.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e4_packet_loss.sh:83; experiments/scenarios/s1_single_intent.sh:101,None,No
+b2_single_intent INT-001 on_violation,"""reroute""",experiments/scenarios/fixtures/b2_single_intent.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e4_packet_loss.sh:83; experiments/scenarios/s1_single_intent.sh:101,None,No
+b2_single_intent INT-001 dwell_seconds,0,experiments/scenarios/fixtures/b2_single_intent.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e4_packet_loss.sh:83; experiments/scenarios/s1_single_intent.sh:101,None,No
+b3_single_intent INT-001 id,"""INT-001""",experiments/scenarios/fixtures/b3_single_intent.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e1_violation_duration.sh:126; experiments/scenarios/e1_violation_duration.sh:128; experiments/scenarios/e4_packet_loss.sh:85; experiments/scenarios/e8_control_overhead.sh:117; experiments/scenarios/s1_single_intent.sh:109,None,No
+b3_single_intent INT-001 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/b3_single_intent.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e1_violation_duration.sh:126; experiments/scenarios/e1_violation_duration.sh:128; experiments/scenarios/e4_packet_loss.sh:85; experiments/scenarios/e8_control_overhead.sh:117; experiments/scenarios/s1_single_intent.sh:109,None,No
+b3_single_intent INT-001 priority,1,experiments/scenarios/fixtures/b3_single_intent.yaml:7,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e1_violation_duration.sh:126; experiments/scenarios/e1_violation_duration.sh:128; experiments/scenarios/e4_packet_loss.sh:85; experiments/scenarios/e8_control_overhead.sh:117; experiments/scenarios/s1_single_intent.sh:109,None,No
+b3_single_intent INT-001 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/b3_single_intent.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e1_violation_duration.sh:126; experiments/scenarios/e1_violation_duration.sh:128; experiments/scenarios/e4_packet_loss.sh:85; experiments/scenarios/e8_control_overhead.sh:117; experiments/scenarios/s1_single_intent.sh:109,None,No
+b3_single_intent INT-001 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/b3_single_intent.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e1_violation_duration.sh:126; experiments/scenarios/e1_violation_duration.sh:128; experiments/scenarios/e4_packet_loss.sh:85; experiments/scenarios/e8_control_overhead.sh:117; experiments/scenarios/s1_single_intent.sh:109,None,No
+b3_single_intent INT-001 match.proto,"""udp""",experiments/scenarios/fixtures/b3_single_intent.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e1_violation_duration.sh:126; experiments/scenarios/e1_violation_duration.sh:128; experiments/scenarios/e4_packet_loss.sh:85; experiments/scenarios/e8_control_overhead.sh:117; experiments/scenarios/s1_single_intent.sh:109,None,No
+b3_single_intent INT-001 match.dport,5001,experiments/scenarios/fixtures/b3_single_intent.yaml:12,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e1_violation_duration.sh:126; experiments/scenarios/e1_violation_duration.sh:128; experiments/scenarios/e4_packet_loss.sh:85; experiments/scenarios/e8_control_overhead.sh:117; experiments/scenarios/s1_single_intent.sh:109,None,No
+b3_single_intent INT-001 guarantee.max_latency_ms,35,experiments/scenarios/fixtures/b3_single_intent.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e1_violation_duration.sh:126; experiments/scenarios/e1_violation_duration.sh:128; experiments/scenarios/e4_packet_loss.sh:85; experiments/scenarios/e8_control_overhead.sh:117; experiments/scenarios/s1_single_intent.sh:109,OWD vocabulary [IPPM-1],No
+b3_single_intent INT-001 consistency,"""strict""",experiments/scenarios/fixtures/b3_single_intent.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e1_violation_duration.sh:126; experiments/scenarios/e1_violation_duration.sh:128; experiments/scenarios/e4_packet_loss.sh:85; experiments/scenarios/e8_control_overhead.sh:117; experiments/scenarios/s1_single_intent.sh:109,None,No
+b3_single_intent INT-001 on_violation,"""reroute""",experiments/scenarios/fixtures/b3_single_intent.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e1_violation_duration.sh:126; experiments/scenarios/e1_violation_duration.sh:128; experiments/scenarios/e4_packet_loss.sh:85; experiments/scenarios/e8_control_overhead.sh:117; experiments/scenarios/s1_single_intent.sh:109,None,No
+b3_single_intent INT-001 dwell_seconds,10,experiments/scenarios/fixtures/b3_single_intent.yaml:17,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e1_violation_duration.sh:126; experiments/scenarios/e1_violation_duration.sh:128; experiments/scenarios/e4_packet_loss.sh:85; experiments/scenarios/e8_control_overhead.sh:117; experiments/scenarios/s1_single_intent.sh:109,None,No
+redfill_e13 INT-001 id,"""INT-001""",experiments/scenarios/fixtures/redfill_e13.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e13_false_confirmation.sh:171,None,No
+redfill_e13 INT-001 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/redfill_e13.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e13_false_confirmation.sh:171,None,No
+redfill_e13 INT-001 priority,1,experiments/scenarios/fixtures/redfill_e13.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e13_false_confirmation.sh:171,None,No
+redfill_e13 INT-001 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/redfill_e13.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e13_false_confirmation.sh:171,None,No
+redfill_e13 INT-001 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/redfill_e13.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e13_false_confirmation.sh:171,None,No
+redfill_e13 INT-001 match.proto,"""udp""",experiments/scenarios/fixtures/redfill_e13.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e13_false_confirmation.sh:171,None,No
+redfill_e13 INT-001 match.dport,5001,experiments/scenarios/fixtures/redfill_e13.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e13_false_confirmation.sh:171,None,No
+redfill_e13 INT-001 guarantee.max_latency_ms,20,experiments/scenarios/fixtures/redfill_e13.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e13_false_confirmation.sh:171,OWD vocabulary [IPPM-1],No
+redfill_e13 INT-001 consistency,"""strict""",experiments/scenarios/fixtures/redfill_e13.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e13_false_confirmation.sh:171,None,No
+redfill_e13 INT-001 on_violation,"""alert_only""",experiments/scenarios/fixtures/redfill_e13.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e13_false_confirmation.sh:171,None,No
+redfill_e13 INT-001 dwell_seconds,10,experiments/scenarios/fixtures/redfill_e13.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e13_false_confirmation.sh:171,None,No
+redfill_e15_middle INT-001 id,"""INT-001""",experiments/scenarios/fixtures/redfill_e15_middle.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,None,No
+redfill_e15_middle INT-001 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/redfill_e15_middle.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,None,No
+redfill_e15_middle INT-001 priority,1,experiments/scenarios/fixtures/redfill_e15_middle.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,None,No
+redfill_e15_middle INT-001 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/redfill_e15_middle.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,None,No
+redfill_e15_middle INT-001 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/redfill_e15_middle.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,None,No
+redfill_e15_middle INT-001 match.proto,"""udp""",experiments/scenarios/fixtures/redfill_e15_middle.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,None,No
+redfill_e15_middle INT-001 match.dport,5001,experiments/scenarios/fixtures/redfill_e15_middle.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,None,No
+redfill_e15_middle INT-001 guarantee.max_latency_ms,35,experiments/scenarios/fixtures/redfill_e15_middle.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,OWD vocabulary [IPPM-1],No
+redfill_e15_middle INT-001 guarantee.avoid_links,"[""s1-s2""]",experiments/scenarios/fixtures/redfill_e15_middle.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,None,No
+redfill_e15_middle INT-001 consistency,"""strict""",experiments/scenarios/fixtures/redfill_e15_middle.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,None,No
+redfill_e15_middle INT-001 on_violation,"""reroute""",experiments/scenarios/fixtures/redfill_e15_middle.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,None,No
+redfill_e15_middle INT-001 dwell_seconds,10,experiments/scenarios/fixtures/redfill_e15_middle.yaml:17,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:43,None,No
+redfill_e15_north INT-001 id,"""INT-001""",experiments/scenarios/fixtures/redfill_e15_north.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:36,None,No
+redfill_e15_north INT-001 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/redfill_e15_north.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:36,None,No
+redfill_e15_north INT-001 priority,1,experiments/scenarios/fixtures/redfill_e15_north.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:36,None,No
+redfill_e15_north INT-001 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/redfill_e15_north.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:36,None,No
+redfill_e15_north INT-001 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/redfill_e15_north.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:36,None,No
+redfill_e15_north INT-001 match.proto,"""udp""",experiments/scenarios/fixtures/redfill_e15_north.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:36,None,No
+redfill_e15_north INT-001 match.dport,5001,experiments/scenarios/fixtures/redfill_e15_north.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:36,None,No
+redfill_e15_north INT-001 guarantee.max_latency_ms,35,experiments/scenarios/fixtures/redfill_e15_north.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:36,OWD vocabulary [IPPM-1],No
+redfill_e15_north INT-001 consistency,"""strict""",experiments/scenarios/fixtures/redfill_e15_north.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:36,None,No
+redfill_e15_north INT-001 on_violation,"""reroute""",experiments/scenarios/fixtures/redfill_e15_north.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:36,None,No
+redfill_e15_north INT-001 dwell_seconds,10,experiments/scenarios/fixtures/redfill_e15_north.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:36,None,No
+redfill_e15_south INT-001 id,"""INT-001""",experiments/scenarios/fixtures/redfill_e15_south.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,None,No
+redfill_e15_south INT-001 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/redfill_e15_south.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,None,No
+redfill_e15_south INT-001 priority,1,experiments/scenarios/fixtures/redfill_e15_south.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,None,No
+redfill_e15_south INT-001 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/redfill_e15_south.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,None,No
+redfill_e15_south INT-001 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/redfill_e15_south.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,None,No
+redfill_e15_south INT-001 match.proto,"""udp""",experiments/scenarios/fixtures/redfill_e15_south.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,None,No
+redfill_e15_south INT-001 match.dport,5001,experiments/scenarios/fixtures/redfill_e15_south.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,None,No
+redfill_e15_south INT-001 guarantee.max_latency_ms,35,experiments/scenarios/fixtures/redfill_e15_south.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,OWD vocabulary [IPPM-1],No
+redfill_e15_south INT-001 guarantee.avoid_links,"[""s1-s2"", ""s1-s4""]",experiments/scenarios/fixtures/redfill_e15_south.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,None,No
+redfill_e15_south INT-001 consistency,"""strict""",experiments/scenarios/fixtures/redfill_e15_south.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,None,No
+redfill_e15_south INT-001 on_violation,"""reroute""",experiments/scenarios/fixtures/redfill_e15_south.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,None,No
+redfill_e15_south INT-001 dwell_seconds,10,experiments/scenarios/fixtures/redfill_e15_south.yaml:17,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e15_one_way_delay.sh:50,None,No
+redfill_pairB_relaxed INT-001 id,"""INT-001""",experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:4,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_relaxed INT-001 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_relaxed INT-001 priority,1,experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:6,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_relaxed INT-001 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_relaxed INT-001 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_relaxed INT-001 match.proto,"""udp""",experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_relaxed INT-001 match.dport,5001,experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:11,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_relaxed INT-001 guarantee.max_latency_ms,35,experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+redfill_pairB_relaxed INT-001 guarantee.avoid_links,"[""s1-s4""]",experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_relaxed INT-001 consistency,"""relaxed""",experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_relaxed INT-001 on_violation,"""reroute""",experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_relaxed INT-001 dwell_seconds,0,experiments/scenarios/fixtures/redfill_pairB_relaxed.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_strict INT-001 id,"""INT-001""",experiments/scenarios/fixtures/redfill_pairB_strict.yaml:4,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_strict INT-001 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/redfill_pairB_strict.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_strict INT-001 priority,1,experiments/scenarios/fixtures/redfill_pairB_strict.yaml:6,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_strict INT-001 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/redfill_pairB_strict.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_strict INT-001 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/redfill_pairB_strict.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_strict INT-001 match.proto,"""udp""",experiments/scenarios/fixtures/redfill_pairB_strict.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_strict INT-001 match.dport,5001,experiments/scenarios/fixtures/redfill_pairB_strict.yaml:11,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_strict INT-001 guarantee.max_latency_ms,35,experiments/scenarios/fixtures/redfill_pairB_strict.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+redfill_pairB_strict INT-001 guarantee.avoid_links,"[""s1-s4""]",experiments/scenarios/fixtures/redfill_pairB_strict.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_strict INT-001 consistency,"""strict""",experiments/scenarios/fixtures/redfill_pairB_strict.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_strict INT-001 on_violation,"""reroute""",experiments/scenarios/fixtures/redfill_pairB_strict.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairB_strict INT-001 dwell_seconds,10,experiments/scenarios/fixtures/redfill_pairB_strict.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_relaxed INT-001 id,"""INT-001""",experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:4,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_relaxed INT-001 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_relaxed INT-001 priority,1,experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:6,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_relaxed INT-001 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_relaxed INT-001 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_relaxed INT-001 match.proto,"""udp""",experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_relaxed INT-001 match.dport,5001,experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:11,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_relaxed INT-001 guarantee.max_latency_ms,35,experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+redfill_pairC_relaxed INT-001 guarantee.avoid_links,"[""s1-s2""]",experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_relaxed INT-001 consistency,"""relaxed""",experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_relaxed INT-001 on_violation,"""reroute""",experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_relaxed INT-001 dwell_seconds,0,experiments/scenarios/fixtures/redfill_pairC_relaxed.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_strict INT-001 id,"""INT-001""",experiments/scenarios/fixtures/redfill_pairC_strict.yaml:4,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_strict INT-001 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/redfill_pairC_strict.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_strict INT-001 priority,1,experiments/scenarios/fixtures/redfill_pairC_strict.yaml:6,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_strict INT-001 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/redfill_pairC_strict.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_strict INT-001 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/redfill_pairC_strict.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_strict INT-001 match.proto,"""udp""",experiments/scenarios/fixtures/redfill_pairC_strict.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_strict INT-001 match.dport,5001,experiments/scenarios/fixtures/redfill_pairC_strict.yaml:11,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_strict INT-001 guarantee.max_latency_ms,35,experiments/scenarios/fixtures/redfill_pairC_strict.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+redfill_pairC_strict INT-001 guarantee.avoid_links,"[""s1-s2""]",experiments/scenarios/fixtures/redfill_pairC_strict.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_strict INT-001 consistency,"""strict""",experiments/scenarios/fixtures/redfill_pairC_strict.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_strict INT-001 on_violation,"""reroute""",experiments/scenarios/fixtures/redfill_pairC_strict.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+redfill_pairC_strict INT-001 dwell_seconds,10,experiments/scenarios/fixtures/redfill_pairC_strict.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s9_critical INT-902 id,"""INT-902""",experiments/scenarios/fixtures/s9_critical.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:103,None,No
+s9_critical INT-902 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/s9_critical.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:103,None,No
+s9_critical INT-902 priority,1,experiments/scenarios/fixtures/s9_critical.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:103,None,No
+s9_critical INT-902 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/s9_critical.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:103,None,No
+s9_critical INT-902 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/s9_critical.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:103,None,No
+s9_critical INT-902 match.proto,"""udp""",experiments/scenarios/fixtures/s9_critical.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:103,None,No
+s9_critical INT-902 match.dport,5002,experiments/scenarios/fixtures/s9_critical.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:103,None,No
+s9_critical INT-902 guarantee.min_bandwidth_mbps,60,experiments/scenarios/fixtures/s9_critical.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:103,None,No
+s9_critical INT-902 consistency,"""relaxed""",experiments/scenarios/fixtures/s9_critical.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:103,None,No
+s9_critical INT-902 on_violation,"""alert_only""",experiments/scenarios/fixtures/s9_critical.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:103,None,No
+s9_critical INT-902 dwell_seconds,10,experiments/scenarios/fixtures/s9_critical.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:103,None,No
+s9_preemptible INT-901 id,"""INT-901""",experiments/scenarios/fixtures/s9_preemptible.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:86,None,No
+s9_preemptible INT-901 tenant,"""telemedicine-video""",experiments/scenarios/fixtures/s9_preemptible.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:86,None,No
+s9_preemptible INT-901 priority,5,experiments/scenarios/fixtures/s9_preemptible.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:86,None,No
+s9_preemptible INT-901 match.src,"""10.0.0.1/32""",experiments/scenarios/fixtures/s9_preemptible.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:86,None,No
+s9_preemptible INT-901 match.dst,"""10.0.0.2/32""",experiments/scenarios/fixtures/s9_preemptible.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:86,None,No
+s9_preemptible INT-901 match.proto,"""udp""",experiments/scenarios/fixtures/s9_preemptible.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:86,None,No
+s9_preemptible INT-901 match.dport,5001,experiments/scenarios/fixtures/s9_preemptible.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:86,None,No
+s9_preemptible INT-901 guarantee.min_bandwidth_mbps,80,experiments/scenarios/fixtures/s9_preemptible.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:86,None,No
+s9_preemptible INT-901 consistency,"""relaxed""",experiments/scenarios/fixtures/s9_preemptible.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:86,None,No
+s9_preemptible INT-901 on_violation,"""alert_only""",experiments/scenarios/fixtures/s9_preemptible.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:86,None,No
+s9_preemptible INT-901 dwell_seconds,10,experiments/scenarios/fixtures/s9_preemptible.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/s9_preemption.sh:86,None,No
+demo_010_v2x_safety INT-010 id,"""INT-010""",intents/demo_010_v2x_safety.yaml:3,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_010_v2x_safety INT-010 tenant,"""v2x-emergency-telemetry""",intents/demo_010_v2x_safety.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_010_v2x_safety INT-010 priority,1,intents/demo_010_v2x_safety.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_010_v2x_safety INT-010 match.src,"""10.0.0.1/32""",intents/demo_010_v2x_safety.yaml:7,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_010_v2x_safety INT-010 match.dst,"""10.0.0.2/32""",intents/demo_010_v2x_safety.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_010_v2x_safety INT-010 match.proto,"""udp""",intents/demo_010_v2x_safety.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_010_v2x_safety INT-010 match.dport,5601,intents/demo_010_v2x_safety.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_010_v2x_safety INT-010 guarantee.min_bandwidth_mbps,8,intents/demo_010_v2x_safety.yaml:12,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_010_v2x_safety INT-010 guarantee.max_latency_ms,10,intents/demo_010_v2x_safety.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,OWD vocabulary [IPPM-1],No
+demo_010_v2x_safety INT-010 guarantee.max_loss_pct,0.1,intents/demo_010_v2x_safety.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_010_v2x_safety INT-010 consistency,"""strict""",intents/demo_010_v2x_safety.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_010_v2x_safety INT-010 on_violation,"""reroute""",intents/demo_010_v2x_safety.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_010_v2x_safety INT-010 dwell_seconds,2,intents/demo_010_v2x_safety.yaml:17,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:30; scripts/seed_demo_intents.py:22,None,No
+demo_011_remote_surgery INT-011 id,"""INT-011""",intents/demo_011_remote_surgery.yaml:3,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_011_remote_surgery INT-011 tenant,"""remote-surgery-video""",intents/demo_011_remote_surgery.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_011_remote_surgery INT-011 priority,1,intents/demo_011_remote_surgery.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_011_remote_surgery INT-011 match.src,"""10.0.0.3/32""",intents/demo_011_remote_surgery.yaml:7,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_011_remote_surgery INT-011 match.dst,"""10.0.0.4/32""",intents/demo_011_remote_surgery.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_011_remote_surgery INT-011 match.proto,"""udp""",intents/demo_011_remote_surgery.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_011_remote_surgery INT-011 match.dport,5602,intents/demo_011_remote_surgery.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_011_remote_surgery INT-011 guarantee.min_bandwidth_mbps,20,intents/demo_011_remote_surgery.yaml:12,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_011_remote_surgery INT-011 guarantee.max_latency_ms,10,intents/demo_011_remote_surgery.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,OWD vocabulary [IPPM-1],No
+demo_011_remote_surgery INT-011 guarantee.max_loss_pct,0.2,intents/demo_011_remote_surgery.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_011_remote_surgery INT-011 consistency,"""strict""",intents/demo_011_remote_surgery.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_011_remote_surgery INT-011 on_violation,"""reroute""",intents/demo_011_remote_surgery.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_011_remote_surgery INT-011 dwell_seconds,3,intents/demo_011_remote_surgery.yaml:17,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:31; scripts/seed_demo_intents.py:23,None,No
+demo_012_public_safety_video INT-012 id,"""INT-012""",intents/demo_012_public_safety_video.yaml:3,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 tenant,"""public-safety-live-video""",intents/demo_012_public_safety_video.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 priority,2,intents/demo_012_public_safety_video.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 match.src,"""10.0.0.5/32""",intents/demo_012_public_safety_video.yaml:7,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 match.dst,"""10.0.0.6/32""",intents/demo_012_public_safety_video.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 match.proto,"""udp""",intents/demo_012_public_safety_video.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 match.dport,5603,intents/demo_012_public_safety_video.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 guarantee.min_bandwidth_mbps,12,intents/demo_012_public_safety_video.yaml:12,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 guarantee.max_latency_ms,20,intents/demo_012_public_safety_video.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,OWD vocabulary [IPPM-1],No
+demo_012_public_safety_video INT-012 guarantee.max_loss_pct,0.5,intents/demo_012_public_safety_video.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 guarantee.avoid_links,"[""s1-s2""]",intents/demo_012_public_safety_video.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 consistency,"""strict""",intents/demo_012_public_safety_video.yaml:17,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 on_violation,"""reroute""",intents/demo_012_public_safety_video.yaml:18,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_012_public_safety_video INT-012 dwell_seconds,5,intents/demo_012_public_safety_video.yaml:19,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:32; scripts/seed_demo_intents.py:24,None,No
+demo_013_smart_grid INT-013 id,"""INT-013""",intents/demo_013_smart_grid.yaml:3,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+demo_013_smart_grid INT-013 tenant,"""smart-grid-protection""",intents/demo_013_smart_grid.yaml:4,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+demo_013_smart_grid INT-013 priority,1,intents/demo_013_smart_grid.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+demo_013_smart_grid INT-013 match.src,"""10.0.0.7/32""",intents/demo_013_smart_grid.yaml:7,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+demo_013_smart_grid INT-013 match.dst,"""10.0.0.8/32""",intents/demo_013_smart_grid.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+demo_013_smart_grid INT-013 match.proto,"""udp""",intents/demo_013_smart_grid.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+demo_013_smart_grid INT-013 match.dport,5604,intents/demo_013_smart_grid.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+demo_013_smart_grid INT-013 guarantee.min_bandwidth_mbps,5,intents/demo_013_smart_grid.yaml:12,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+demo_013_smart_grid INT-013 guarantee.max_latency_ms,5,intents/demo_013_smart_grid.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,OWD vocabulary [IPPM-1],No
+demo_013_smart_grid INT-013 guarantee.max_loss_pct,0.1,intents/demo_013_smart_grid.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+demo_013_smart_grid INT-013 consistency,"""strict""",intents/demo_013_smart_grid.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+demo_013_smart_grid INT-013 on_violation,"""reroute""",intents/demo_013_smart_grid.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+demo_013_smart_grid INT-013 dwell_seconds,2,intents/demo_013_smart_grid.yaml:17,EXPERIMENT-SETTING,Direct references: experiments/scenarios/live_all_intents.sh:33; scripts/seed_demo_intents.py:25,None,No
+profile_embb INT-904 id,"""INT-904""",intents/profile_embb.yaml:3,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_embb INT-904 tenant,"""profile-embb""",intents/profile_embb.yaml:4,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_embb INT-904 priority,2,intents/profile_embb.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_embb INT-904 match.src,"""10.0.0.1/32""",intents/profile_embb.yaml:7,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_embb INT-904 match.dst,"""10.0.0.2/32""",intents/profile_embb.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_embb INT-904 match.proto,"""udp""",intents/profile_embb.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_embb INT-904 match.dport,5001,intents/profile_embb.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_embb INT-904 guarantee.max_latency_ms,20,intents/profile_embb.yaml:12,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+profile_embb INT-904 guarantee.max_loss_pct,0.1,intents/profile_embb.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_embb INT-904 guarantee.min_bandwidth_mbps,50,intents/profile_embb.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_embb INT-904 consistency,"""relaxed""",intents/profile_embb.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_embb INT-904 on_violation,"""reroute""",intents/profile_embb.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_embb INT-904 dwell_seconds,10,intents/profile_embb.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_mmtc INT-905 id,"""INT-905""",intents/profile_mmtc.yaml:3,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_mmtc INT-905 tenant,"""profile-mmtc""",intents/profile_mmtc.yaml:4,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_mmtc INT-905 priority,4,intents/profile_mmtc.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_mmtc INT-905 match.src,"""10.0.0.1/32""",intents/profile_mmtc.yaml:7,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_mmtc INT-905 match.dst,"""10.0.0.2/32""",intents/profile_mmtc.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_mmtc INT-905 match.proto,"""tcp""",intents/profile_mmtc.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_mmtc INT-905 match.dport,1883,intents/profile_mmtc.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_mmtc INT-905 guarantee.max_latency_ms,20,intents/profile_mmtc.yaml:12,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+profile_mmtc INT-905 guarantee.max_loss_pct,0.0001,intents/profile_mmtc.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_mmtc INT-905 consistency,"""relaxed""",intents/profile_mmtc.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_mmtc INT-905 on_violation,"""reroute""",intents/profile_mmtc.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_mmtc INT-905 dwell_seconds,10,intents/profile_mmtc.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 id,"""INT-903""",intents/profile_smart_grid.yaml:3,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 tenant,"""profile-smart-grid""",intents/profile_smart_grid.yaml:4,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 priority,1,intents/profile_smart_grid.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 match.src,"""10.0.0.1/32""",intents/profile_smart_grid.yaml:7,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 match.dst,"""10.0.0.2/32""",intents/profile_smart_grid.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 match.proto,"""udp""",intents/profile_smart_grid.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 match.dport,5001,intents/profile_smart_grid.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 guarantee.max_latency_ms,2,intents/profile_smart_grid.yaml:12,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+profile_smart_grid INT-903 guarantee.max_loss_pct,0.001,intents/profile_smart_grid.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 guarantee.min_bandwidth_mbps,1,intents/profile_smart_grid.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 consistency,"""strict""",intents/profile_smart_grid.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 on_violation,"""reroute""",intents/profile_smart_grid.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_smart_grid INT-903 dwell_seconds,10,intents/profile_smart_grid.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 id,"""INT-901""",intents/profile_urllc.yaml:3,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 tenant,"""profile-urllc""",intents/profile_urllc.yaml:4,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 priority,1,intents/profile_urllc.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 match.src,"""10.0.0.1/32""",intents/profile_urllc.yaml:7,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 match.dst,"""10.0.0.2/32""",intents/profile_urllc.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 match.proto,"""udp""",intents/profile_urllc.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 match.dport,5001,intents/profile_urllc.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 guarantee.max_latency_ms,1,intents/profile_urllc.yaml:12,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+profile_urllc INT-901 guarantee.max_loss_pct,0.01,intents/profile_urllc.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 guarantee.min_bandwidth_mbps,20,intents/profile_urllc.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 consistency,"""strict""",intents/profile_urllc.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 on_violation,"""reroute""",intents/profile_urllc.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_urllc INT-901 dwell_seconds,10,intents/profile_urllc.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 id,"""INT-902""",intents/profile_v2x.yaml:3,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 tenant,"""profile-v2x""",intents/profile_v2x.yaml:4,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 priority,1,intents/profile_v2x.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 match.src,"""10.0.0.1/32""",intents/profile_v2x.yaml:7,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 match.dst,"""10.0.0.2/32""",intents/profile_v2x.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 match.proto,"""udp""",intents/profile_v2x.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 match.dport,5001,intents/profile_v2x.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 guarantee.max_latency_ms,2,intents/profile_v2x.yaml:12,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+profile_v2x INT-902 guarantee.max_loss_pct,0.01,intents/profile_v2x.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 guarantee.min_bandwidth_mbps,10,intents/profile_v2x.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 consistency,"""strict""",intents/profile_v2x.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 on_violation,"""reroute""",intents/profile_v2x.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+profile_v2x INT-902 dwell_seconds,10,intents/profile_v2x.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s1_urllc_baseline INT-001 id,"""INT-001""",intents/s1_urllc_baseline.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s1_urllc_baseline INT-001 tenant,"""telemedicine-video""",intents/s1_urllc_baseline.yaml:7,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s1_urllc_baseline INT-001 priority,1,intents/s1_urllc_baseline.yaml:8,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s1_urllc_baseline INT-001 match.src,"""10.0.0.1/32""",intents/s1_urllc_baseline.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s1_urllc_baseline INT-001 match.dst,"""10.0.0.2/32""",intents/s1_urllc_baseline.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s1_urllc_baseline INT-001 match.proto,"""udp""",intents/s1_urllc_baseline.yaml:12,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s1_urllc_baseline INT-001 match.dport,5001,intents/s1_urllc_baseline.yaml:13,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s1_urllc_baseline INT-001 guarantee.min_bandwidth_mbps,20,intents/s1_urllc_baseline.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s1_urllc_baseline INT-001 guarantee.max_latency_ms,20,intents/s1_urllc_baseline.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,OWD vocabulary [IPPM-1],No
+s1_urllc_baseline INT-001 guarantee.max_loss_pct,0.5,intents/s1_urllc_baseline.yaml:17,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s1_urllc_baseline INT-001 consistency,"""strict""",intents/s1_urllc_baseline.yaml:18,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s1_urllc_baseline INT-001 on_violation,"""reroute""",intents/s1_urllc_baseline.yaml:19,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s1_urllc_baseline INT-001 dwell_seconds,10,intents/s1_urllc_baseline.yaml:20,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e8_control_overhead.sh:115; experiments/scenarios/o3_queue_binding.sh:111; experiments/scenarios/s10_two_phase.sh:74; experiments/scenarios/s1_single_intent.sh:99,None,No
+s2_embb_bulk INT-002 id,"""INT-002""",intents/s2_embb_bulk.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s2_embb_bulk INT-002 tenant,"""video-streaming""",intents/s2_embb_bulk.yaml:6,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s2_embb_bulk INT-002 priority,3,intents/s2_embb_bulk.yaml:7,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s2_embb_bulk INT-002 match.src,"""10.0.0.5/32""",intents/s2_embb_bulk.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s2_embb_bulk INT-002 match.dst,"""10.0.0.6/32""",intents/s2_embb_bulk.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s2_embb_bulk INT-002 match.proto,"""tcp""",intents/s2_embb_bulk.yaml:11,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s2_embb_bulk INT-002 match.dport,5201,intents/s2_embb_bulk.yaml:12,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s2_embb_bulk INT-002 guarantee.min_bandwidth_mbps,60,intents/s2_embb_bulk.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s2_embb_bulk INT-002 consistency,"""relaxed""",intents/s2_embb_bulk.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s2_embb_bulk INT-002 on_violation,"""alert_only""",intents/s2_embb_bulk.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s2_embb_bulk INT-002 dwell_seconds,30,intents/s2_embb_bulk.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s3_infeasible INT-003 id,"""INT-003""",intents/s3_infeasible.yaml:6,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s3_infeasible INT-003 tenant,"""bulk-backup""",intents/s3_infeasible.yaml:7,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s3_infeasible INT-003 priority,4,intents/s3_infeasible.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s3_infeasible INT-003 match.src,"""10.0.0.7/32""",intents/s3_infeasible.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s3_infeasible INT-003 match.dst,"""10.0.0.8/32""",intents/s3_infeasible.yaml:11,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s3_infeasible INT-003 match.proto,"""tcp""",intents/s3_infeasible.yaml:12,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s3_infeasible INT-003 match.dport,873,intents/s3_infeasible.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s3_infeasible INT-003 guarantee.min_bandwidth_mbps,500,intents/s3_infeasible.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s3_infeasible INT-003 guarantee.max_latency_ms,5,intents/s3_infeasible.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+s3_infeasible INT-003 consistency,"""relaxed""",intents/s3_infeasible.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s3_infeasible INT-003 on_violation,"""degrade""",intents/s3_infeasible.yaml:18,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s3_infeasible INT-003 dwell_seconds,20,intents/s3_infeasible.yaml:19,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 id,"""INT-004""",intents/s4_high_priority_preempt.yaml:6,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 tenant,"""emergency-voice""",intents/s4_high_priority_preempt.yaml:7,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 priority,1,intents/s4_high_priority_preempt.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 match.src,"""10.0.0.1/32""",intents/s4_high_priority_preempt.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 match.dst,"""10.0.0.2/32""",intents/s4_high_priority_preempt.yaml:11,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 match.proto,"""udp""",intents/s4_high_priority_preempt.yaml:12,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 match.dport,5060,intents/s4_high_priority_preempt.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 guarantee.min_bandwidth_mbps,30,intents/s4_high_priority_preempt.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 guarantee.max_latency_ms,15,intents/s4_high_priority_preempt.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+s4_high_priority_preempt INT-004 guarantee.max_loss_pct,0.1,intents/s4_high_priority_preempt.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 consistency,"""strict""",intents/s4_high_priority_preempt.yaml:18,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 on_violation,"""reroute""",intents/s4_high_priority_preempt.yaml:19,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s4_high_priority_preempt INT-004 dwell_seconds,5,intents/s4_high_priority_preempt.yaml:20,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 id,"""INT-005""",intents/s5_link_failure.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 tenant,"""telemedicine-video""",intents/s5_link_failure.yaml:6,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 priority,2,intents/s5_link_failure.yaml:7,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 match.src,"""10.0.0.1/32""",intents/s5_link_failure.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 match.dst,"""10.0.0.2/32""",intents/s5_link_failure.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 match.proto,"""udp""",intents/s5_link_failure.yaml:11,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 match.dport,5002,intents/s5_link_failure.yaml:12,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 guarantee.min_bandwidth_mbps,25,intents/s5_link_failure.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 guarantee.max_latency_ms,30,intents/s5_link_failure.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+s5_link_failure INT-005 guarantee.max_loss_pct,0.5,intents/s5_link_failure.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 consistency,"""strict""",intents/s5_link_failure.yaml:3,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 on_violation,"""reroute""",intents/s5_link_failure.yaml:18,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s5_link_failure INT-005 dwell_seconds,5,intents/s5_link_failure.yaml:19,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s6_oscillation_trap INT-006 id,"""INT-006""",intents/s6_oscillation_trap.yaml:5,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,None,No
+s6_oscillation_trap INT-006 tenant,"""telemedicine-video""",intents/s6_oscillation_trap.yaml:6,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,None,No
+s6_oscillation_trap INT-006 priority,2,intents/s6_oscillation_trap.yaml:7,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,None,No
+s6_oscillation_trap INT-006 match.src,"""10.0.0.1/32""",intents/s6_oscillation_trap.yaml:9,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,None,No
+s6_oscillation_trap INT-006 match.dst,"""10.0.0.2/32""",intents/s6_oscillation_trap.yaml:10,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,None,No
+s6_oscillation_trap INT-006 match.proto,"""udp""",intents/s6_oscillation_trap.yaml:11,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,None,No
+s6_oscillation_trap INT-006 match.dport,5003,intents/s6_oscillation_trap.yaml:12,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,None,No
+s6_oscillation_trap INT-006 guarantee.max_latency_ms,22,intents/s6_oscillation_trap.yaml:14,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,OWD vocabulary [IPPM-1],No
+s6_oscillation_trap INT-006 guarantee.max_loss_pct,1.0,intents/s6_oscillation_trap.yaml:15,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,None,No
+s6_oscillation_trap INT-006 consistency,"""relaxed""",intents/s6_oscillation_trap.yaml:16,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,None,No
+s6_oscillation_trap INT-006 on_violation,"""reroute""",intents/s6_oscillation_trap.yaml:17,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,None,No
+s6_oscillation_trap INT-006 dwell_seconds,0,intents/s6_oscillation_trap.yaml:3,EXPERIMENT-SETTING,Direct references: experiments/scenarios/e6_oscillation.sh:3; experiments/scenarios/e6_oscillation.sh:124; experiments/scenarios/e6_oscillation.sh:128; experiments/scenarios/e6_oscillation.sh:132,None,No
+s7_isolation INT-007 id,"""INT-007""",intents/s7_isolation.yaml:6,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 tenant,"""iot-sensors""",intents/s7_isolation.yaml:7,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 priority,3,intents/s7_isolation.yaml:8,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 match.src,"""10.0.0.7/32""",intents/s7_isolation.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 match.dst,"""10.0.0.8/32""",intents/s7_isolation.yaml:11,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 match.proto,"""udp""",intents/s7_isolation.yaml:12,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 match.dport,5683,intents/s7_isolation.yaml:13,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 guarantee.min_bandwidth_mbps,5,intents/s7_isolation.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 guarantee.isolate_from,"[""public-internet"", ""video-streaming""]",intents/s7_isolation.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 guarantee.avoid_links,"[""s3-s4""]",intents/s7_isolation.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 consistency,"""strict""",intents/s7_isolation.yaml:18,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 on_violation,"""reroute""",intents/s7_isolation.yaml:19,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s7_isolation INT-007 dwell_seconds,15,intents/s7_isolation.yaml:20,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 id,"""INT-008""",intents/s8_mixed_load.yaml:5,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 tenant,"""enterprise-voip""",intents/s8_mixed_load.yaml:6,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 priority,2,intents/s8_mixed_load.yaml:7,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 match.src,"""10.0.0.5/32""",intents/s8_mixed_load.yaml:9,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 match.dst,"""10.0.0.6/32""",intents/s8_mixed_load.yaml:10,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 match.proto,"""udp""",intents/s8_mixed_load.yaml:11,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 match.dport,5061,intents/s8_mixed_load.yaml:12,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 guarantee.min_bandwidth_mbps,10,intents/s8_mixed_load.yaml:14,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 guarantee.max_latency_ms,40,intents/s8_mixed_load.yaml:15,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,OWD vocabulary [IPPM-1],No
+s8_mixed_load INT-008 guarantee.max_loss_pct,1.0,intents/s8_mixed_load.yaml:16,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 consistency,"""relaxed""",intents/s8_mixed_load.yaml:17,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 on_violation,"""reroute""",intents/s8_mixed_load.yaml:18,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+s8_mixed_load INT-008 dwell_seconds,10,intents/s8_mixed_load.yaml:19,EXPERIMENT-SETTING,Direct experiment use UNKNOWN; example or indirect use possible,None,No
+Catalogue urllc five_qi,82,src/intent_manager/profiles.yaml:13,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue urllc resource_type,Delay-critical GBR,src/intent_manager/profiles.yaml:14,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue urllc standard_priority,19,src/intent_manager/profiles.yaml:15,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue urllc pdb_ms,10,src/intent_manager/profiles.yaml:17,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue urllc cn_pdb_ms,1,src/intent_manager/profiles.yaml:18,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue urllc per,0.0001,src/intent_manager/profiles.yaml:19,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue urllc mdbv_bytes,255,src/intent_manager/profiles.yaml:20,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue urllc project_priority,1,src/intent_manager/profiles.yaml:16,EXPERIMENT-SETTING,Project projection into existing schema.,None,No
+Catalogue urllc min_bandwidth_mbps,20,src/intent_manager/profiles.yaml:21,EXPERIMENT-SETTING,Project projection into existing schema.,None,No
+Catalogue v2x five_qi,86,src/intent_manager/profiles.yaml:27,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue v2x resource_type,Delay-critical GBR,src/intent_manager/profiles.yaml:28,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue v2x standard_priority,18,src/intent_manager/profiles.yaml:29,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue v2x pdb_ms,5,src/intent_manager/profiles.yaml:31,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue v2x cn_pdb_ms,2,src/intent_manager/profiles.yaml:32,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue v2x per,0.0001,src/intent_manager/profiles.yaml:33,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue v2x mdbv_bytes,1354,src/intent_manager/profiles.yaml:34,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue v2x project_priority,1,src/intent_manager/profiles.yaml:30,EXPERIMENT-SETTING,Project projection into existing schema.,None,No
+Catalogue v2x min_bandwidth_mbps,10,src/intent_manager/profiles.yaml:35,EXPERIMENT-SETTING,Project projection into existing schema.,None,No
+Catalogue smart_grid five_qi,85,src/intent_manager/profiles.yaml:41,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue smart_grid resource_type,Delay-critical GBR,src/intent_manager/profiles.yaml:42,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue smart_grid standard_priority,21,src/intent_manager/profiles.yaml:43,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue smart_grid pdb_ms,5,src/intent_manager/profiles.yaml:45,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue smart_grid cn_pdb_ms,2,src/intent_manager/profiles.yaml:46,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue smart_grid per,1e-05,src/intent_manager/profiles.yaml:47,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue smart_grid mdbv_bytes,255,src/intent_manager/profiles.yaml:48,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue smart_grid project_priority,1,src/intent_manager/profiles.yaml:44,EXPERIMENT-SETTING,Project projection into existing schema.,None,No
+Catalogue smart_grid min_bandwidth_mbps,1,src/intent_manager/profiles.yaml:49,EXPERIMENT-SETTING,Project projection into existing schema.,None,No
+Catalogue embb five_qi,2,src/intent_manager/profiles.yaml:55,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue embb resource_type,GBR,src/intent_manager/profiles.yaml:56,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue embb standard_priority,40,src/intent_manager/profiles.yaml:57,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue embb pdb_ms,150,src/intent_manager/profiles.yaml:59,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue embb cn_pdb_ms,20,src/intent_manager/profiles.yaml:60,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue embb per,0.001,src/intent_manager/profiles.yaml:61,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue embb mdbv_bytes,,src/intent_manager/profiles.yaml:62,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue embb project_priority,2,src/intent_manager/profiles.yaml:58,EXPERIMENT-SETTING,Project projection into existing schema.,None,No
+Catalogue embb min_bandwidth_mbps,50,src/intent_manager/profiles.yaml:63,EXPERIMENT-SETTING,Project projection into existing schema.,None,No
+Catalogue mmtc five_qi,9,src/intent_manager/profiles.yaml:77,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue mmtc resource_type,Non-GBR,src/intent_manager/profiles.yaml:78,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue mmtc standard_priority,90,src/intent_manager/profiles.yaml:79,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue mmtc pdb_ms,300,src/intent_manager/profiles.yaml:81,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue mmtc cn_pdb_ms,20,src/intent_manager/profiles.yaml:82,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue mmtc per,1e-06,src/intent_manager/profiles.yaml:83,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue mmtc mdbv_bytes,,src/intent_manager/profiles.yaml:84,STANDARD-DEFINED,5QI characteristics or note in the source table.,[5QI],"Yes, for the cited standard characteristic"
+Catalogue mmtc project_priority,4,src/intent_manager/profiles.yaml:80,EXPERIMENT-SETTING,Project projection into existing schema.,None,No
+Catalogue mmtc min_bandwidth_mbps,,src/intent_manager/profiles.yaml:85,EXPERIMENT-SETTING,Project projection into existing schema.,None,No
+O3 offered protected workload,25 Mbit/s,experiments/scenarios/o3_queue_binding.sh:164,EXPERIMENT-SETTING,Competing workload; stated at line 161,None,No
+O3 offered cross traffic,150 Mbit/s,experiments/scenarios/o3_queue_binding.sh:162,EXPERIMENT-SETTING,Competing workload; stated at line 161,None,No
+"V2 UDP port, pairing, priorities, consistency and action","6000+i; corresponding endpoints in the two halves; every fourth priority 1, rest 3; relaxed; reroute",experiments/e17_scaling/workload.py:15-42,EXPERIMENT-SETTING,Fixed generator policy,None,No
+Yen candidate count,3,src/pathing/compute.py:39; src/pathing/compute.py:59,EXPERIMENT-SETTING,Computes and prunes a small candidate set,None,No
+Two-phase VLAN assignments,"100,101",src/enforcement/two_phase.py:16-37,EXPERIMENT-SETTING,Version tagging,[VLAN]; [OF],No
+"Schema default dwell, consistency, violation action",10 s; strict; reroute,src/intent_manager/schema.json:80-100,EXPERIMENT-SETTING,Defaults of the frozen project grammar,None,No
+E15 north fault mean forward delay,44.924 ms,docs/RED_ITEMS_RESPONSE_2026-11.md:339,MEASURED,Shared kernel clock timestamps,[IPPM-1],Not applicable
+E15 north fault mean echo delay,51.808 ms,docs/RED_ITEMS_RESPONSE_2026-11.md:339,MEASURED,Round-trip measurement,[IPPM-2],Not applicable
+E15 north fault mean forward estimate,25.904 ms,docs/RED_ITEMS_RESPONSE_2026-11.md:339,EXPERIMENT-SETTING,Estimate computed as measured RTT divided by 2,[IPPM-1]; [IPPM-2],No
